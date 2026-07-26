@@ -36,7 +36,7 @@ function LandingPage() {
         className="h-screen bg-cover bg-center relative"
         style={{
           backgroundImage:
-            "url('\landing page 2.jpg')",
+            "url('/landingpage2.jpg')",
         }}
       >
 
