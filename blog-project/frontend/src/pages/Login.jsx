@@ -61,7 +61,7 @@ function Login() {
 
       <div
         className="hidden lg:flex lg:w-1/2 relative items-center justify-center overflow-hidden bg-cover bg-center"
-        style={{ backgroundImage: "url('/landing page 2.jpg')" }}
+        style={{ backgroundImage: "url('/landingpage2.jpg')" }}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/40"></div>
 
