@@ -99,6 +99,13 @@ export default function Moonlightjournals() {
         <div className="pt-9 pb-4">
           <div className="flex items-center justify-between">
             <div className="w-9" />
+            <Link
+          to="/home"
+          className="inline-block mb-6 transition-opacity hover:opacity-70"
+          style={{ fontSize: "13px", color: MUTED }}
+        >
+          ← back to home
+        </Link>
             <div className="font-semibold text-center flex-1" style={{ fontFamily: SERIF, fontSize: "26px" }}>
               Moonlight Journals
             </div>
