@@ -51,6 +51,11 @@ export default function Read() {
   const [shareBusy, setShareBusy] = useState(false);
   const [shareFeedback, setShareFeedback] = useState("");
 
+  const [comments, setComments] = useState([]);
+  const [commentText, setCommentText] = useState("");
+  const [commentBusy, setCommentBusy] = useState(false);
+  const [commentError, setCommentError] = useState(null);
+
   useEffect(() => {
     let cancelled = false;
 
@@ -63,6 +68,7 @@ export default function Read() {
           setStory(res.data);
           setLikeCount(res.data?.likes || 0);
           setShareCount(res.data?.shares || 0);
+          setComments(res.data?.comments || []);
         }
       } catch (err) {
         if (!cancelled) setError(err.response?.data?.message || err.message);
@@ -116,6 +122,24 @@ export default function Read() {
       }
     } finally {
       setShareBusy(false);
+    }
+  }
+
+  async function handleCommentSubmit(e) {
+    e.preventDefault();
+    const text = commentText.trim();
+    if (!text || commentBusy) return;
+
+    setCommentBusy(true);
+    setCommentError(null);
+    try {
+      const res = await api.post(`/stories/${id}/comments`, { text });
+      setComments(res.data.comments || []);
+      setCommentText("");
+    } catch (err) {
+      setCommentError(err.response?.data?.message || err.message);
+    } finally {
+      setCommentBusy(false);
     }
   }
 
@@ -219,6 +243,64 @@ export default function Read() {
               {para}
             </p>
           ))}
+        </div>
+
+        <div className="pt-8 mt-8 border-t" style={{ borderColor: HAIR }}>
+          <h2 className="font-semibold mb-4" style={{ fontFamily: SERIF, fontSize: "19px" }}>
+            Comments {comments.length > 0 && `(${comments.length})`}
+          </h2>
+
+          <form onSubmit={handleCommentSubmit} className="flex items-start gap-2 mb-6">
+            <input
+              type="text"
+              value={commentText}
+              onChange={(e) => setCommentText(e.target.value)}
+              placeholder="Add a comment..."
+              disabled={commentBusy}
+              className="flex-grow rounded px-3 py-2 outline-none"
+              style={{
+                fontSize: "14px",
+                color: INK,
+                border: `1px solid ${HAIR}`,
+                background: "#fff",
+              }}
+            />
+            <button
+              type="submit"
+              disabled={commentBusy || !commentText.trim()}
+              className="font-semibold rounded transition-opacity hover:opacity-80 disabled:opacity-50"
+              style={{
+                background: ACCENT,
+                color: INK,
+                fontSize: "11.5px",
+                letterSpacing: "0.08em",
+                padding: "9px 20px",
+              }}
+            >
+              POST
+            </button>
+          </form>
+
+          {commentError && (
+            <p className="mb-4" style={{ fontSize: "13px", color: ACCENT }}>
+              {commentError}
+            </p>
+          )}
+
+          {comments.length === 0 ? (
+            <p style={{ fontSize: "14px", color: MUTED }}>Be the first to comment.</p>
+          ) : (
+            <div className="space-y-4">
+              {[...comments].reverse().map((c, i) => (
+                <div key={c._id || i} className="pb-4 border-b" style={{ borderColor: HAIR }}>
+                  <p style={{ fontSize: "14.5px", lineHeight: 1.6, color: INK }}>{c.text}</p>
+                  <p className="mt-1" style={{ fontSize: "12px", color: MUTED }}>
+                    {new Date(c.date).toLocaleString()}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

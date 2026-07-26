@@ -119,7 +119,7 @@ app.get('/api/profile', authMiddleware, async (req, res) => {
 // ------------------------
 // Serve the React build in production
 // ------------------------
-const FRONTEND_BUILD = path.join(__dirname, '../anjali-blog-frontend/build');
+const FRONTEND_BUILD = path.join(__dirname, '../frontend/build');
 app.use(express.static(FRONTEND_BUILD));
 
 app.use((req, res, next) => {
