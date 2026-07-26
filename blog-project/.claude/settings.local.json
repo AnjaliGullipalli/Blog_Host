@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node *)",
+      "Bash(git rm *)",
+      "Bash(podman --version)",
+      "Bash(podman-compose --version)",
+      "Bash(podman compose *)",
+      "Bash(python3 -m pip --version)",
+      "Bash(pip3 install *)",
+      "Bash(npx eslint *)",
+      "Bash(pkill -f \"node server.js\")",
+      "Bash(npm install *)",
+      "Bash(npx react-scripts *)"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+**/node_modules
+**/.git
+**/.env
+anjali-blog-frontend/build
